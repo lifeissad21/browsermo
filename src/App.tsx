@@ -1,4 +1,6 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { HelpSearch, revealMenuItem, type MenuTarget } from './components/HelpSearch';
+import type { SettingsSearchEntry } from './services/settingsIndex';
 import type {
   CalculationTask,
   CubeMetadata,
@@ -166,6 +168,7 @@ const MENUS: { id: MenuId; label: string }[] = [
   { id: 'lookup', label: 'Lookup' },
   { id: 'help', label: 'Help' },
 ];
+const MENU_LABELS: Record<string, string> = Object.fromEntries(MENUS.map((m) => [m.id, m.label]));
 
 const TEMPLATES: { name: string; smiles: string }[] = [
   { name: 'Water', smiles: 'O' },
@@ -500,6 +503,16 @@ export function App() {
   const [customPaths, setCustomPaths] = useState<Record<string, string | undefined>>({});
   const [installStatus, setInstallStatus] = useState<InstallStatus | undefined>();
   const [settingsModalTab, setSettingsModalTab] = useState<'appearance' | 'performance' | 'engines' | null>(null);
+  // Setting to scroll to and highlight when Settings opens from the Help search
+  const [settingsFocus, setSettingsFocus] = useState<SettingsSearchEntry | null>(null);
+  useEffect(() => {
+    if (!settingsModalTab) setSettingsFocus(null);
+  }, [settingsModalTab]);
+  const openSettingFromSearch = useCallback((entry: SettingsSearchEntry) => {
+    setOpenMenu(null);
+    setSettingsFocus(entry);
+    setSettingsModalTab('appearance');
+  }, []);
 
   // Calculation Setup
   const [selectedEngine, setSelectedEngine] = useState<EngineId>('psi4');
@@ -704,6 +717,21 @@ export function App() {
     };
   }, [openMenu]);
   const closeMenu = useCallback(() => setOpenMenu(null), []);
+
+  // Help → search: open the menu holding a result and highlight the entry
+  const [menuReveal, setMenuReveal] = useState<MenuTarget | null>(null);
+  useEffect(() => {
+    if (!menuReveal) return;
+    if (openMenu !== menuReveal.menu) {
+      setMenuReveal(null);
+      return;
+    }
+    return revealMenuItem(menubarRef.current, menuReveal);
+  }, [menuReveal, openMenu]);
+  const revealMenu = useCallback((target: MenuTarget) => {
+    setOpenMenu(target.menu as MenuId);
+    setMenuReveal(target);
+  }, []);
 
   // Resizable side panes: widths live in CSS variables while dragging (no React re-render
   // per pointer move) and are saved when the drag ends.
@@ -1998,8 +2026,9 @@ export function App() {
                 >
                   {label}
                 </button>
-                {openMenu === id && (
-                  <div className="menu-pop" role="menu">
+                {/* While Help is open every menu stays mounted (hidden) so its search can read them */}
+                {(openMenu === id || openMenu === 'help') && (
+                  <div className="menu-pop" role="menu" data-menu={id} hidden={openMenu !== id}>
                     {id === 'file' && (
                       <>
                         <MenuItem disabled={viewingJob} onSelect={handleNewStructure}>
@@ -2323,6 +2352,13 @@ export function App() {
                     )}
                     {id === 'help' && (
                       <>
+                        <HelpSearch
+                          menubarRef={menubarRef}
+                          menuLabels={MENU_LABELS}
+                          onRevealMenu={revealMenu}
+                          onOpenSetting={openSettingFromSearch}
+                        />
+                        <div className="menu-sep" />
                         <MenuItem onSelect={() => setShortcutsOpen(true)}>Keyboard & trackpad…</MenuItem>
                         <MenuItem onSelect={() => setSettingsModalTab('engines')}>Engines & installation…</MenuItem>
                       </>
@@ -4439,6 +4475,7 @@ export function App() {
         <Suspense fallback={null}>
           <SettingsModal
             initialTab={settingsModalTab}
+            focusSetting={settingsFocus ?? undefined}
             settings={settings}
             onChangeSettings={handleChangeSettings}
             engines={engines}

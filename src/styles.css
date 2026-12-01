@@ -1390,6 +1390,8 @@ textarea:focus {
   }
 }
 .settings-nav {
+  display: flex;
+  flex-direction: column;
   width: 196px;
   flex-shrink: 0;
   padding: 14px 8px;
@@ -1440,6 +1442,35 @@ textarea:focus {
   font-family: var(--mono);
   font-size: 10.5px;
   color: var(--muted);
+}
+.settings-nav-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding: 14px 10px 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+.settings-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.settings-credit:hover {
+  color: var(--text);
+}
+.settings-credit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.settings-version {
+  font-family: var(--mono);
+  font-size: 10.5px;
 }
 .settings-main {
   flex: 1;
@@ -1560,6 +1591,9 @@ textarea:focus {
 .menubar-btn:hover,
 .menubar-btn.open {
   background: var(--hover-bg);
+}
+.menu-pop[hidden] {
+  display: none !important;
 }
 .menubar .menu-pop {
   left: 0;
@@ -1955,4 +1989,103 @@ body.is-resizing canvas {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
+}
+
+/* Help menu search */
+.help-search {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px 2px 4px;
+  width: 300px;
+}
+.help-search-input {
+  width: 100%;
+  padding: 5px 8px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--chrome);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.help-search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.help-search-results {
+  display: flex;
+  flex-direction: column;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+.help-search-empty {
+  padding: 6px 9px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.menu-pop button.help-search-result {
+  justify-content: space-between;
+  gap: 10px;
+}
+.menu-pop button.help-search-result.active {
+  background: var(--hover-bg);
+}
+.help-search-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.help-search-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.help-search-where {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.help-search-tag {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  font-size: 10.5px;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+}
+
+/* Where a Help search result lands: open submenus and a pulsing highlight */
+.menubar .menu-sub.force-open > .menu-pop-sub {
+  display: flex;
+}
+.menu-sub.force-open > button:not(:disabled) {
+  background: var(--hover-bg);
+}
+/* Menu items sit in scrolling flyouts, so their ring is drawn inside the button */
+.menu-pop button.menu-highlight {
+  background: var(--active-tint);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  animation: search-pulse-inset 0.9s ease-in-out 2;
+}
+.setting-highlight {
+  background: var(--active-tint);
+  box-shadow: 0 0 0 2px var(--accent);
+  border-radius: var(--radius);
+  animation: search-pulse 0.9s ease-in-out 2;
+}
+@keyframes search-pulse {
+  50% {
+    box-shadow: 0 0 0 4px var(--accent);
+  }
+}
+@keyframes search-pulse-inset {
+  50% {
+    box-shadow: inset 0 0 0 2.5px var(--accent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-pop button.menu-highlight,
+  .setting-highlight {
+    animation: none;
+  }
 }
