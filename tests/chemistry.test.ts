@@ -147,8 +147,11 @@ describe('All 15 engines input generation & output parsers', () => {
   });
 });
 
+// Needs a real PSI4 install, which CI and most contributor machines don't have.
+const PSI4_AVAILABLE = (await discoverEngines()).some((e) => e.id === 'psi4' && e.available);
+
 describe('Live native PSI4 integration', () => {
-  it('discovers installed engines and runs a real PSI4 HF/STO-3G Opt+Freq job with dipole', async () => {
+  it.skipIf(!PSI4_AVAILABLE)('discovers installed engines and runs a real PSI4 HF/STO-3G Opt+Freq job with dipole', async () => {
     const engines = await discoverEngines();
     expect(engines.length).toBe(17);
     const psi4 = engines.find((e) => e.id === 'psi4');

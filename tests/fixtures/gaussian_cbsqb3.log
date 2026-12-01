@@ -1,0 +1,15 @@
+ Entering Gaussian System, Link 0=g16
+ #P CBS-QB3
+
+ SCF Done:  E(RHF) =  -76.0654123450     A.U. after   8 cycles
+
+ Temperature=              298.150000 Pressure=                      1.000000
+ E(ZPE)=                     0.021164 E(Thermal)=                    0.024001
+ E(SCF)=                   -76.065412 DE(MP2)=                      -0.290142
+ DE(CBS)=                   -0.017341 DE(MP34)=                     -0.008512
+ DE(CCSD)=                  -0.004120 DE(Int)=                       0.005610
+ DE(Empirical)=             -0.009812
+ CBS-QB3 (0 K)=            -76.337512 CBS-QB3 Energy=              -76.334675
+ CBS-QB3 Enthalpy=         -76.333731 CBS-QB3 Free Energy=         -76.355128
+
+ Normal termination of Gaussian 16 at Mon Nov 30 22:05:00 2026.

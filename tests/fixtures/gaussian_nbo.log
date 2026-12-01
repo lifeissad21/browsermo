@@ -1,0 +1,41 @@
+ Entering Gaussian System, Link 0=g16
+ #P B3LYP/6-31G(d) Pop=NBO
+
+ SCF Done:  E(RB3LYP) =  -76.4089533120     A.U. after   8 cycles
+
+ Summary of Natural Population Analysis:
+
+                                     Natural Population
+             Natural    ---------------------------------------------
+  Atom No    Charge        Core      Valence    Rydberg      Total
+ --------------------------------------------------------------------
+    O   1   -0.92412      1.99985     6.91210    0.01217     8.92412
+    H   2    0.46206      0.00000     0.53590    0.00204     0.53794
+    H   3    0.46206      0.00000     0.53590    0.00204     0.53794
+ ====================================================================
+ * Total *   0.00000      1.99985     7.98390    0.01625    10.00000
+
+ SECOND ORDER PERTURBATION THEORY ANALYSIS OF FOCK MATRIX IN NBO BASIS
+
+     Threshold for printing:  0.50 kcal/mol
+                                                          E(2)  E(j)-E(i) F(i,j)
+         Donor NBO (i)              Acceptor NBO (j)    kcal/mol   a.u.    a.u.
+ ===============================================================================
+    4. LP ( 2) O  1        /  10. BD*( 1) O  1 - H  2      4.25    1.12    0.062
+    4. LP ( 2) O  1        /  11. BD*( 1) O  1 - H  3      4.25    1.12    0.062
+
+ NATURAL BOND ORBITALS (Summary):
+
+                                                                   Principal Delocalizations
+            NBO                               Occupancy    Energy  (geminal,vicinal,remote)
+ ===============================================================================================
+ Molecular unit  1  (H2O)
+     1. BD ( 1) O  1 - H  2                    1.99850    -0.76120
+     2. BD ( 1) O  1 - H  3                    1.99850    -0.76120
+     3. LP ( 1) O  1                           1.99780    -0.85410
+     4. LP ( 2) O  1                           1.99610    -0.31250
+    10. BD*( 1) O  1 - H  2                    0.00110     0.51240
+    11. BD*( 1) O  1 - H  3                    0.00110     0.51240
+ ===============================================================================================
+
+ Normal termination of Gaussian 16 at Mon Nov 30 22:10:00 2026.

@@ -1,0 +1,27 @@
+ Entering Gaussian System, Link 0=g16
+ #P B3LYP/6-31G(d) Freq=(Raman,VCD)
+
+ SCF Done:  E(RB3LYP) =  -76.4089533120     A.U. after   8 cycles
+
+ Harmonic frequencies (cm**-1), IR intensities (KM/Mole), Raman scattering
+ activities (A**4/AMU), depolarization ratios for plane and unpolarized
+ incident light, reduced masses (AMU), force constants (mDyne/A),
+ and normal coordinates:
+                     1                      2                      3
+                     A1                     A1                     B2
+ Frequencies --  1647.2134              3796.4512              3912.8821
+ Red. masses --     1.0824                 1.0452                 1.0811
+ Frc consts  --     1.7302                 8.8741                 9.7510
+ IR Inten    --    72.4100                 2.5400                21.3200
+ Raman Activ --     1.1200                94.5600                31.7800
+ Depolar (P) --     0.7200                 0.1400                 0.7500
+ Depolar (U) --     0.8372                 0.2456                 0.8571
+ Dip. str.   --    86.1200                 1.3100                10.6700
+ Rot. str.   --   -14.2500                22.8000                -8.4500
+ E-M angle   --    95.1200                84.3000                92.4000
+  Atom  AN      X      Y      Z        X      Y      Z        X      Y      Z
+     1   8     0.00   0.00   0.07     0.00   0.00   0.05     0.00   0.07   0.00
+     2   1     0.00   0.43  -0.56     0.00   0.58  -0.40     0.00  -0.55   0.44
+     3   1     0.00  -0.43  -0.56     0.00  -0.58  -0.40     0.00  -0.55  -0.44
+
+ Normal termination of Gaussian 16 at Mon Nov 30 22:00:00 2026.

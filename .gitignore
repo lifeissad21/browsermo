@@ -5,6 +5,8 @@ jobs/
 .env.*
 .DS_Store
 *.log
+# Engine output samples used by the tests are .log files too
+!tests/fixtures/*.log
 
 # Local-only material (not published)
 reference/

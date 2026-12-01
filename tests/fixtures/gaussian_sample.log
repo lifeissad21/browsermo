@@ -1,0 +1,67 @@
+ Entering Gaussian System, Link 0=g16
+ Full point group                 C2V     NOp   4
+
+                         Standard orientation:
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          8           0        0.000000    0.000000    0.120000
+      2          1           0        0.000000    0.760000   -0.470000
+      3          1           0        0.000000   -0.760000   -0.470000
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -76.40812345     A.U. after   8 cycles
+
+                         Standard orientation:
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          8           0        0.000000    0.000000    0.117300
+      2          1           0        0.000000    0.757200   -0.469200
+      3          1           0        0.000000   -0.757200   -0.469200
+ ---------------------------------------------------------------------
+ SCF Done:  E(RB3LYP) =  -76.40895330     A.U. after   7 cycles
+
+ Rotational constants (GHZ):    819.02839     434.76615     284.00651
+
+ Harmonic frequencies (cm**-1), IR intensities (KM/Mole):
+                      1                      2                      3
+                     A1                     A1                     B2
+ Frequencies --   -125.4321              1654.2345              3812.6789
+ Red. masses --      1.0824                 1.0824                 1.0452
+ Frc consts  --      0.0100                 1.7450                 8.9510
+ IR Inten    --     12.3400                71.5600                18.9200
+  Atom  AN      X      Y      Z        X      Y      Z        X      Y      Z
+     1   8     0.00   0.00   0.07     0.00   0.00  -0.07     0.00   0.05   0.00
+     2   1     0.00   0.43  -0.56     0.00  -0.43   0.56     0.00   0.58   0.41
+     3   1     0.00  -0.43  -0.56     0.00   0.43   0.56     0.00   0.58  -0.41
+
+ Zero-point correction=                           0.021345 (Hartree/Particle)
+ Sum of electronic and thermal Enthalpies=        -76.383812
+ Sum of electronic and thermal Free Energies=     -76.405221
+
+ Mulliken charges:
+               1
+     1  O   -0.642100
+     2  H    0.321050
+     3  H    0.321050
+ Sum of Mulliken charges =   0.00000
+
+ Dipole moment (field-independent basis, Debye):
+    X=     0.0000    Y=     0.0000    Z=    -1.8542  Tot=     1.8542
+
+ Excitation energies and oscillator strengths:
+
+ Excited State   1:   Singlet-B1     7.2145 eV  171.85 nm  f=0.0542  <S**2>=0.000
+      5 -> 6         0.70123
+      5 -> 8        -0.05120
+ Excited State   2:   Singlet-A2     9.1023 eV  136.21 nm  f=0.0000  <S**2>=0.000
+      5 -> 7         0.70511
+
+ SCF GIAO Magnetic shielding tensor (ppm):
+  1  O    Isotropic =   325.4321   Anisotropy =    42.1000
+  2  H    Isotropic =    31.1200   Anisotropy =     8.4500
+  3  H    Isotropic =    31.1200   Anisotropy =     8.4500
+
+ Normal termination of Gaussian 16 at Mon Nov 30 21:00:00 2026.

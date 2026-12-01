@@ -1,0 +1,9 @@
+ Entering Gaussian System, Link 0=g16
+ #P ONIOM(B3LYP/6-31G(d):UFF) SP
+
+ ONIOM: gridpoint  1 method:  low   system:  model energy:     0.002145000000
+ ONIOM: gridpoint  2 method:  high  system:  model energy:   -40.518389200000
+ ONIOM: gridpoint  3 method:  low   system:  real  energy:     0.004912000000
+ ONIOM: extrapolated energy =       -40.515622200000
+
+ Normal termination of Gaussian 16 at Mon Nov 30 22:15:00 2026.
