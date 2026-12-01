@@ -1,0 +1,14 @@
+node_modules/
+dist/
+jobs/
+.env
+.env.*
+.DS_Store
+*.log
+
+# Local-only material (not published)
+reference/
+IMPLEMENTATION_HANDOFF.md
+OPTIMIZATION_HANDOFF.md
+*.tgz
+release/

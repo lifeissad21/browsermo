@@ -1,0 +1,15 @@
+services:
+  browsermo:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      - BROWSERMO_HOST=0.0.0.0
+      - PORT=8787
+      # Optional: set an API token if exposing publicly
+      # - BROWSERMO_API_TOKEN=change-me
+    volumes:
+      - browsermo_jobs:/app/jobs
+
+volumes:
+  browsermo_jobs:

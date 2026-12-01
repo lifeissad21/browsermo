@@ -1,0 +1,32 @@
+{
+  "name": "browsermo",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n bridge,web -c blue,green \"bun run dev:bridge\" \"bun run dev:web\"",
+    "dev:web": "vite",
+    "dev:bridge": "bun --watch bridge/server.ts",
+    "start": "bun bridge/server.ts",
+    "build": "tsc --noEmit && vite build && bun scripts/precompress.ts",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@rdkit/rdkit": "^2025.3.2-1.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.0",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.174.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  }
+}
