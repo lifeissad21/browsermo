@@ -10,7 +10,8 @@
 #
 #   --allow-origin URL  Let a hosted BrowserMO page (e.g. https://browser-mo.pages.dev)
 #                       talk to this bridge. Repeatable.
-#   --engines LIST      conda-forge packages to install (default: psi4 xtb mopac openbabel ase)
+#   --engines LIST      conda-forge packages to install (default: every free engine
+#                       BrowserMO supports: psi4 xtb mopac nwchem qe ase openbabel)
 #   --no-start          Install only; don't start the bridge afterwards.
 #
 # Environment overrides: BROWSERMO_HOME, BROWSERMO_CONDA_ENV, BROWSERMO_REPO, BROWSERMO_REF.
@@ -20,7 +21,9 @@ BROWSERMO_HOME="${BROWSERMO_HOME:-$HOME/.browsermo}"
 REPO_URL="${BROWSERMO_REPO:-https://github.com/lifeissad21/browsermo}"
 REPO_REF="${BROWSERMO_REF:-main}"
 ENV_DIR="${BROWSERMO_CONDA_ENV:-$BROWSERMO_HOME/conda-env}"
-ENGINES="psi4 xtb mopac openbabel ase"
+# Every free (open-source) engine BrowserMO can drive. Commercial engines (ORCA, Gaussian,
+# VASP, ...) need their own licence and are set up by hand in Settings → Engines.
+ENGINES="psi4 xtb mopac nwchem qe ase openbabel"
 ORIGINS="${BROWSERMO_ALLOWED_ORIGINS:-}"
 START=1
 
@@ -101,13 +104,23 @@ fi
 echo "Installing JavaScript dependencies..."
 (cd "$APP_DIR" && bun install)
 
-# 4. Engines
-if [ -d "$ENV_DIR/conda-meta" ]; then
-  echo "Updating engines ($ENGINES) in $ENV_DIR using $PM..."
-  "$PM" install -y -p "$ENV_DIR" -c conda-forge $ENGINES
-else
-  echo "Installing open-source engines ($ENGINES) into $ENV_DIR using $PM..."
-  "$PM" create -y -p "$ENV_DIR" -c conda-forge python=3.12 $ENGINES
+# 4. Engines. Only conda-forge is used (--override-channels skips Anaconda's commercially
+# licensed default channels that a user's ~/.condarc may add).
+CF=(--override-channels -c conda-forge)
+if [ ! -d "$ENV_DIR/conda-meta" ]; then
+  echo "Creating the engine environment in $ENV_DIR..."
+  "$PM" create -y -p "$ENV_DIR" "${CF[@]}" python=3.12
+fi
+
+echo "Installing engines ($ENGINES) using $PM. This can take several minutes..."
+FAILED=""
+# shellcheck disable=SC2086
+if ! "$PM" install -y -p "$ENV_DIR" "${CF[@]}" $ENGINES; then
+  # One engine without a build for this platform shouldn't block the rest.
+  echo "Installing all engines together failed; trying them one at a time..."
+  for pkg in $ENGINES; do
+    "$PM" install -y -p "$ENV_DIR" "${CF[@]}" "$pkg" || FAILED="$FAILED $pkg"
+  done
 fi
 
 # 5. Launcher, so the bridge can be restarted later with the same settings.
@@ -124,7 +137,11 @@ EOF
 chmod +x "$LAUNCHER"
 
 echo ""
-echo "Engines installed!"
+if [ -n "$FAILED" ]; then
+  echo "Engines installed, except:$FAILED (not available for this computer)."
+else
+  echo "All engines installed!"
+fi
 echo "  Start the bridge any time with:  bash \"$LAUNCHER\""
 [ -n "$ORIGINS" ] && echo "  Allowed web origins:            $ORIGINS"
 echo "  Then refresh BrowserMO; it connects to http://127.0.0.1:8787 automatically."

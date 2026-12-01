@@ -68,11 +68,14 @@ export class EngineInstaller {
     const envPath = getPreferredChemEnvPath();
     const envExists = fs.existsSync(path.join(envPath, 'conda-meta'));
     const packages = envExists ? [spec.condaPackage] : ['python=3.12', spec.condaPackage];
+    // --override-channels: ignore channels from the user's ~/.condarc (often Anaconda's
+    // commercially licensed defaults); every engine we install comes from conda-forge.
     const args = [
       envExists ? 'install' : 'create',
       '-y',
       '-p',
       envPath,
+      '--override-channels',
       '-c',
       'conda-forge',
       ...packages,
