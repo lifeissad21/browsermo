@@ -108,6 +108,8 @@ bash ~/.browsermo/start-bridge.sh
 
 The same steps are also in **Settings → Server**.
 
+**Just want the browser version?** Choose **Skip, use RDKit only** in the popup. You won't be asked again, and you can still set up engines later from **Set up engines…** under the Engine picker.
+
 > [!NOTE]
 > - On macOS, double-clicking the `.sh` file opens it in a text editor (often Xcode) instead of running it. Run it from Terminal as shown above.
 > - The installer supports macOS and Linux.

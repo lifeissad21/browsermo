@@ -4520,7 +4520,16 @@ export function App() {
       )}
 
       {/* Settings */}
-      {engineSetupOpen && <EngineSetupModal bridgeOnline={bridgeOnline} onClose={closeEngineSetup} />}
+      {engineSetupOpen && (
+        <EngineSetupModal
+          bridgeOnline={bridgeOnline}
+          onClose={closeEngineSetup}
+          onSkip={() => {
+            closeEngineSetup();
+            setSelectedEngine('rdkit-wasm');
+          }}
+        />
+      )}
 
       {settingsModalTab && (
         <Suspense fallback={null}>

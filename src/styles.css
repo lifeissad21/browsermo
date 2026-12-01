@@ -2120,6 +2120,11 @@ body.is-resizing canvas {
 .engine-setup-status.text-ok {
   color: var(--ok);
 }
+.engine-setup-skip-note {
+  flex: 1;
+  font-size: 11px;
+  color: var(--muted);
+}
 
 .field-hint {
   font-size: 11px;
