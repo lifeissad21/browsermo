@@ -66,8 +66,26 @@ export function getEffectiveBridgeDisplayUrl(): string {
   return 'http://127.0.0.1:8787 (local bridge)';
 }
 
+/** True when the page is served by (or proxied to) a bridge on this machine. */
+function isLocalPage(): boolean {
+  const host = typeof window !== 'undefined' ? window.location.hostname : '127.0.0.1';
+  return host === '127.0.0.1' || host === 'localhost';
+}
+
+/**
+ * Hosted (static) copies can't ask the bridge for the installer, because the installer is what
+ * sets the bridge up, so they serve it as a static file emitted at build time.
+ */
 export function getInstallerDownloadUrl(): string {
-  return `${apiBase()}/download/installer`;
+  if (isLocalPage()) return `${apiBase()}/download/installer`;
+  return `${import.meta.env.BASE_URL}install-browsermo.sh`;
+}
+
+/** Terminal command that runs the downloaded installer and lets this page talk to the bridge. */
+export function getInstallerRunCommand(): string {
+  const base = 'bash ~/Downloads/install-browsermo.sh';
+  if (isLocalPage() || typeof window === 'undefined') return base;
+  return `${base} --allow-origin ${window.location.origin}`;
 }
 
 export interface HealthInfo {

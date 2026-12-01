@@ -13,6 +13,7 @@ import type {
 import {
   fetchBridgeConfig,
   getInstallerDownloadUrl,
+  getInstallerRunCommand,
   getSavedBridgeToken,
   getSavedBridgeUrl,
   saveBridgeConnection,
@@ -44,7 +45,7 @@ interface SettingsModalProps {
   onRefresh: () => Promise<void>;
 }
 
-const MAC_RUN_CMD = 'bash ~/Downloads/install-browsermo.sh';
+const RUN_CMD = getInstallerRunCommand();
 const IS_MAC = (() => {
   if (typeof navigator === 'undefined') return false;
   const uaPlatform = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform;
@@ -555,29 +556,28 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 <code className="inline-cmd">bun run dev</code>
                 <code className="inline-cmd">docker compose up</code>
               </div>
-              {IS_MAC && (
-                <div className="setting-desc mt-xs">
-                  On macOS, double-clicking the file opens it in a text editor (often Xcode) instead of running it. Run
-                  it from Terminal:
-                  <div className="row-gap mt-xs">
-                    <code className="inline-cmd">{MAC_RUN_CMD}</code>
-                    <button
-                      className="btn btn-ghost btn-xs"
-                      onClick={() => {
-                        navigator.clipboard?.writeText(MAC_RUN_CMD).then(
-                          () => {
-                            setCopiedCmd(true);
-                            setTimeout(() => setCopiedCmd(false), 1500);
-                          },
-                          () => {},
-                        );
-                      }}
-                    >
-                      {copiedCmd ? 'Copied' : 'Copy'}
-                    </button>
-                  </div>
+              <div className="setting-desc mt-xs">
+                {IS_MAC
+                  ? 'On macOS, double-clicking the file opens it in a text editor (often Xcode) instead of running it. Run it from Terminal:'
+                  : 'Run it from a terminal:'}
+                <div className="row-gap mt-xs">
+                  <code className="inline-cmd">{RUN_CMD}</code>
+                  <button
+                    className="btn btn-ghost btn-xs"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(RUN_CMD).then(
+                        () => {
+                          setCopiedCmd(true);
+                          setTimeout(() => setCopiedCmd(false), 1500);
+                        },
+                        () => {},
+                      );
+                    }}
+                  >
+                    {copiedCmd ? 'Copied' : 'Copy'}
+                  </button>
                 </div>
-              )}
+              </div>
             </div>
             </section>
 

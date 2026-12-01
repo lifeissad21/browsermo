@@ -1,3 +1,7 @@
 /*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
+
+/install-browsermo.sh
+  Content-Type: text/x-shellscript; charset=utf-8
+  Content-Disposition: attachment; filename="install-browsermo.sh"

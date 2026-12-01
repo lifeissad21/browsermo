@@ -1,8 +1,23 @@
-import { defineConfig } from 'vite';
+import { readFileSync } from 'node:fs';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
+/** Ships the local-bridge installer with the static build so hosted copies can offer it. */
+function installerAsset(): Plugin {
+  return {
+    name: 'browsermo-installer',
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'install-browsermo.sh',
+        source: readFileSync(new URL('./scripts/install-local.sh', import.meta.url), 'utf8'),
+      });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), installerAsset()],
   server: {
     host: '127.0.0.1',
     port: 5173,
