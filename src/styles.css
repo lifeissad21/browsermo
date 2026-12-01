@@ -2089,3 +2089,39 @@ body.is-resizing canvas {
     animation: none;
   }
 }
+
+/* Engine installer steps (Settings and the first-visit popup) */
+.installer-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+.copy-cmd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+}
+.copy-cmd .inline-cmd {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.modal-card.engine-setup {
+  width: min(540px, calc(100vw - 32px));
+  gap: 12px;
+}
+.engine-setup-status {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.engine-setup-status.text-ok {
+  color: var(--ok);
+}
+
+.field-hint {
+  font-size: 11px;
+  color: var(--muted);
+}

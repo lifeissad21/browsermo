@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { settingRowId, type SettingsSearchEntry } from '../services/settingsIndex';
+import { FREE_ENGINES, InstallerSteps } from './InstallerSteps';
 import type { BridgeConfig, EngineId, EngineInfo, InstallStatus } from '../../shared/types';
 import type { DisplayStyle } from './MoleculeCanvas';
 import type {
@@ -13,8 +14,6 @@ import type {
 } from '../services/settings';
 import {
   fetchBridgeConfig,
-  getInstallerDownloadUrl,
-  getInstallerRunCommand,
   getSavedBridgeToken,
   getSavedBridgeUrl,
   saveBridgeConnection,
@@ -48,13 +47,7 @@ interface SettingsModalProps {
   onRefresh: () => Promise<void>;
 }
 
-const RUN_CMD = getInstallerRunCommand();
 const REPO_URL = 'https://github.com/lifeissad21/browsermo';
-const IS_MAC = (() => {
-  if (typeof navigator === 'undefined') return false;
-  const uaPlatform = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform;
-  return /mac/i.test(uaPlatform || navigator.platform || navigator.userAgent);
-})();
 
 type SectionId = 'appearance' | 'viewport' | 'graphics' | 'machine' | 'server' | 'engines';
 
@@ -131,7 +124,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     return init;
   });
   const [saving, setSaving] = useState(false);
-  const [copiedCmd, setCopiedCmd] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [bridgeConfig, setBridgeConfig] = useState<BridgeConfig | null>(null);
   const [maxConcurrent, setMaxConcurrent] = useState(1);
@@ -574,37 +566,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             )}
 
             <div className="download-box" id="setting-installer">
-              <div>
-                Install the free engines (PSI4, xTB, MOPAC, NWChem, Quantum ESPRESSO, ASE and Open Babel) on this
-                computer:
-              </div>
-              <div className="row-gap mt-xs">
-                <a className="btn btn-ghost btn-sm" href={getInstallerDownloadUrl()} download="install-browsermo.sh">
-                  Download installer
-                </a>
-              </div>
-              <div className="setting-desc mt-xs">
-                {IS_MAC
-                  ? 'On macOS, double-clicking the file opens it in a text editor (often Xcode) instead of running it. Run it from Terminal:'
-                  : 'Run it from a terminal:'}
-                <div className="row-gap mt-xs">
-                  <code className="inline-cmd">{RUN_CMD}</code>
-                  <button
-                    className="btn btn-ghost btn-xs"
-                    onClick={() => {
-                      navigator.clipboard?.writeText(RUN_CMD).then(
-                        () => {
-                          setCopiedCmd(true);
-                          setTimeout(() => setCopiedCmd(false), 1500);
-                        },
-                        () => {},
-                      );
-                    }}
-                  >
-                    {copiedCmd ? 'Copied' : 'Copy'}
-                  </button>
-                </div>
-              </div>
+              <div>Install the free engines ({FREE_ENGINES}) on this computer:</div>
+              <InstallerSteps />
             </div>
             </section>
 

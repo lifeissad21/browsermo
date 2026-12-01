@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { HelpSearch, revealMenuItem, type MenuTarget } from './components/HelpSearch';
+import { EngineSetupModal, engineSetupSeen, markEngineSetupSeen } from './components/EngineSetupModal';
 import type { SettingsSearchEntry } from './services/settingsIndex';
 import type {
   CalculationTask,
@@ -508,6 +509,12 @@ export function App() {
   useEffect(() => {
     if (!settingsModalTab) setSettingsFocus(null);
   }, [settingsModalTab]);
+  // Engine setup popup: first visit without a bridge, or when reaching for an engine offline
+  const [engineSetupOpen, setEngineSetupOpen] = useState(false);
+  const closeEngineSetup = useCallback(() => {
+    setEngineSetupOpen(false);
+    markEngineSetupSeen();
+  }, []);
   const openSettingFromSearch = useCallback((entry: SettingsSearchEntry) => {
     setOpenMenu(null);
     setSettingsFocus(entry);
@@ -806,6 +813,7 @@ export function App() {
   const handleGlobalKeyDown = useStableCallback((e: KeyboardEvent) => {
     if (e.key === 'Escape') {
       if (openMenu) { setOpenMenu(null); return; }
+      if (engineSetupOpen) { closeEngineSetup(); return; }
       if (confirmDialog) { setConfirmDialog(null); return; }
       if (hydrogenPrompt) { setHydrogenPrompt(null); return; }
       if (lookupPrompt) { setLookupPrompt(null); return; }
@@ -896,18 +904,36 @@ export function App() {
         });
         const jobs = await fetchNativeJobs();
         jobStore.setNativeSnapshot(jobs);
+        return true;
       } catch {
         setBridgeOnline(false);
+        return false;
       }
-    } else {
-      setEngines(FALLBACK_ENGINES);
-      setSelectedEngine('rdkit-wasm');
     }
+    setEngines(FALLBACK_ENGINES);
+    setSelectedEngine('rdkit-wasm');
+    return false;
   }, []);
 
   useEffect(() => {
-    refreshBridge();
+    void refreshBridge().then((ok) => {
+      if (!ok && !engineSetupSeen()) setEngineSetupOpen(true);
+    });
   }, [refreshBridge]);
+
+  // While the setup popup is open, watch for the bridge the user is starting
+  useEffect(() => {
+    if (!engineSetupOpen || bridgeOnline) return;
+    let alive = true;
+    const timer = window.setInterval(async () => {
+      const health = await checkBridgeHealth();
+      if (alive && health.ok) void refreshBridge(false);
+    }, 3000);
+    return () => {
+      alive = false;
+      window.clearInterval(timer);
+    };
+  }, [engineSetupOpen, bridgeOnline, refreshBridge]);
 
   useEffect(() => {
     if (!bridgeOnline) return;
@@ -2384,7 +2410,10 @@ export function App() {
               {`${formula} · ${displayedMolecule.atoms.length} atoms · ${mass.toFixed(2)} g/mol`}
             </span>
           )}
-          <button className="btn btn-server btn-sm" onClick={() => setSettingsModalTab('engines')}>
+          <button
+            className="btn btn-server btn-sm"
+            onClick={() => (bridgeOnline ? setSettingsModalTab('engines') : setEngineSetupOpen(true))}
+          >
             <span className={`dot ${bridgeOnline ? 'dot-on' : 'dot-off'}`} />
             {bridgeOnline ? `${nativeReadyCount} engines` : 'Offline'}
           </button>
@@ -2934,11 +2963,31 @@ export function App() {
                       </option>
                     ))}
                   </select>
+                  {!bridgeOnline && (
+                    <span className="field-hint">
+                      Want PSI4, xTB and more?{' '}
+                      <button className="btn-link" type="button" onClick={() => setEngineSetupOpen(true)}>
+                        Set up engines…
+                      </button>
+                    </span>
+                  )}
                 </label>
 
                 {currentEngineInfo && !currentEngineInfo.available && (
                   <div className="warning-banner">
-                    {currentEngineInfo.name} is not installed on this machine. You can still preview its input or install it from Engine Settings.
+                    {bridgeOnline ? (
+                      <>
+                        {currentEngineInfo.name} is not installed on this machine. You can still preview its input or
+                        install it from Engine Settings.
+                      </>
+                    ) : (
+                      <>
+                        {currentEngineInfo.name} runs on your computer, not in the browser.{' '}
+                        <button className="btn-link" type="button" onClick={() => setEngineSetupOpen(true)}>
+                          Set up engines…
+                        </button>
+                      </>
+                    )}
                   </div>
                 )}
 
@@ -4471,6 +4520,8 @@ export function App() {
       )}
 
       {/* Settings */}
+      {engineSetupOpen && <EngineSetupModal bridgeOnline={bridgeOnline} onClose={closeEngineSetup} />}
+
       {settingsModalTab && (
         <Suspense fallback={null}>
           <SettingsModal
@@ -4497,7 +4548,9 @@ export function App() {
               const st = await uninstallEngine(id);
               setInstallStatus(st);
             }}
-            onRefresh={() => refreshBridge(true)}
+            onRefresh={async () => {
+              await refreshBridge(true);
+            }}
           />
         </Suspense>
       )}

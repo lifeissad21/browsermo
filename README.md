@@ -6,6 +6,8 @@
 
 Draw a molecule, pick an engine, submit a job and explore the results: orbitals, spectra, trajectories and more, all in your browser.
 
+### [🌐 Open BrowserMO → browser-mo.pages.dev](https://browser-mo.pages.dev)
+
 [![Release](https://img.shields.io/github/v/release/lifeissad21/browsermo?include_prereleases&sort=semver)](https://github.com/lifeissad21/browsermo/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -17,7 +19,7 @@ Draw a molecule, pick an engine, submit a job and explore the results: orbitals,
 ![RDKit](https://img.shields.io/badge/RDKit.js-WASM-0C7C59)
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
 
-[Features](#-features) · [Quick start](#-quick-start) · [Engines](#-engines) · [Deployment](#-deployment) · [Architecture](#-architecture) · [Contributing](#-contributing)
+[Use it online](#-use-it-online) · [Run it locally](#-run-it-locally) · [Engines](#%EF%B8%8F-engines) · [Host your own copy](#-host-your-own-copy) · [Architecture](#%EF%B8%8F-architecture) · [Contributing](#-contributing)
 
 </div>
 
@@ -80,14 +82,48 @@ Draw a molecule, pick an engine, submit a job and explore the results: orbitals,
 </tr>
 </table>
 
-## 🚀 Quick start
+## 🌐 Use it online
 
-**Requirements:** [Bun](https://bun.sh) 1.2 or later. Native engines are optional; see [Engines](#-engines).
+Open **[browser-mo.pages.dev](https://browser-mo.pages.dev)**. Nothing to install to get started: building molecules, the 2D sketcher, RDKit force fields and Extended Hückel orbitals all run in your browser.
+
+### Adding the calculation engines
+
+Quantum chemistry engines (PSI4, xTB, NWChem and the others) can't run inside a browser, so they run on your own computer and the site talks to them. **You install them by running the BrowserMO installer script (`.sh`) once.**
+
+You don't need to look anything up: the site walks you through it. The first time you open it, a popup appears (and you can bring it back any time with **Set up engines…** under the Engine picker, or the **Offline** button in the top bar). It shows:
+
+1. **Download installer:** saves `install-browsermo.sh` to your Downloads folder.
+2. **A command to copy and paste into Terminal**, for example:
+   ```bash
+   bash ~/Downloads/install-browsermo.sh --allow-origin https://browser-mo.pages.dev
+   ```
+   It installs Bun and micromamba if needed, then every free engine (PSI4, xTB, MOPAC, NWChem, Quantum ESPRESSO, ASE and Open Babel) from conda-forge, and starts the local bridge. The first run takes several minutes.
+3. The page **connects by itself** once the bridge is running.
+
+**Already installed?** Next time, start the engines again with:
+
+```bash
+bash ~/.browsermo/start-bridge.sh
+```
+
+The same steps are also in **Settings → Server**.
+
+> [!NOTE]
+> - On macOS, double-clicking the `.sh` file opens it in a text editor (often Xcode) instead of running it. Run it from Terminal as shown above.
+> - The installer supports macOS and Linux.
+> - Everything is installed under `~/.browsermo/`. Your jobs and engines stay on your computer.
+
+## 💻 Run it locally
+
+Run the whole app, website and bridge, from source on your own machine. This is the route for development, or for using BrowserMO without the hosted site.
+
+**Requirements:** [Bun](https://bun.sh) 1.2 or later.
 
 ```bash
 git clone https://github.com/lifeissad21/browsermo.git
 cd browsermo
 bun install
+bash scripts/install-local.sh --no-start   # optional: install the free engines
 bun run dev
 ```
 
@@ -97,6 +133,8 @@ Open **http://127.0.0.1:5173**. This starts:
 | --- | --- | --- |
 | Vite dev server | `http://127.0.0.1:5173` | React app with hot reload; proxies `/api` to the bridge |
 | Engine bridge | `http://127.0.0.1:8787` | Bun server that discovers, installs and runs engines |
+
+When run from inside the repo, the installer uses that checkout instead of downloading a copy. Once the bridge is running, individual engines can also be installed or removed from **Settings → Engines**.
 
 ### Scripts
 
@@ -112,8 +150,8 @@ Open **http://127.0.0.1:5173**. This starts:
 | Engine | Where it runs | How to get it |
 | --- | --- | --- |
 | **RDKit.js** (MMFF/UFF), **Extended Hückel** | 🌐 In the browser | Built in |
-| **PSI4**, **xTB**, **MOPAC**, **NWChem**, **ASE**, **Quantum ESPRESSO**, **Open Babel** | 🖥️ Local bridge | One-click install from conda-forge in **Settings → Engines** |
-| **ORCA**, **Gaussian**, **GAMESS**, **Q-Chem**, **Molpro**, **VASP**, **TeraChem**, **PQS**, **Tinker** | 🖥️ Local bridge | Bring your own licensed binary and set its path in Settings |
+| **PSI4**, **xTB**, **MOPAC**, **NWChem**, **ASE**, **Quantum ESPRESSO**, **Open Babel** | 🖥️ Your computer, via the bridge | Installed by the [installer script](#adding-the-calculation-engines); individual engines can be added or removed in **Settings → Engines** |
+| **ORCA**, **Gaussian**, **GAMESS**, **Q-Chem**, **Molpro**, **VASP**, **TeraChem**, **PQS**, **Tinker** | 🖥️ Your computer, via the bridge | Commercial: install your own licensed copy, then set its path in **Settings → Engines** |
 
 PSI4, ORCA, Gaussian, xTB, NWChem, MOPAC, ASE and VASP have dedicated input generators and output parsers. The others use generic input templates, and every input can be previewed and edited before submission.
 
@@ -138,7 +176,9 @@ PSI4, ORCA, Gaussian, xTB, NWChem, MOPAC, ASE and VASP have dedicated input gene
 
 </details>
 
-## 🌍 Deployment
+## 🌍 Host your own copy
+
+You don't need this to use BrowserMO. It's for running your own instance of the website.
 
 ### Docker
 
@@ -151,17 +191,17 @@ docker compose up --build
 
 Job data persists in the `browsermo_jobs` volume.
 
-### Static hosting (Vercel, Netlify, Cloudflare Pages)
+### Static hosting (Cloudflare Pages, Vercel, Netlify)
 
-Deploy the `dist/` folder from `bun run build`, or the prebuilt `browsermo-web-*.zip` from the [Releases](https://github.com/lifeissad21/browsermo/releases) page. The required cross-origin isolation headers are already set in `vercel.json` and `public/_headers`.
+This is how [browser-mo.pages.dev](https://browser-mo.pages.dev) is hosted.
 
-Without a bridge, visitors get the builder, RDKit.js and Extended Hückel. To run native engines, each user starts a local bridge:
+| Setting | Value |
+| --- | --- |
+| Build command | `bun run build` |
+| Output directory | `dist` |
+| Environment variable (Cloudflare) | `BUN_VERSION` = `1.3.6` |
 
-```bash
-bash scripts/install-local.sh
-```
-
-Then they connect to it from **Settings → Engines**.
+Or upload the prebuilt `browsermo-web-*.zip` from the [Releases](https://github.com/lifeissad21/browsermo/releases) page. The required cross-origin isolation headers are already set in `vercel.json` and `public/_headers`, and the build includes the installer script, so your visitors get the same setup popup. Its command automatically allows your site's address.
 
 ### Configuration
 
